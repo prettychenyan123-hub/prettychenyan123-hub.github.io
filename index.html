@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>hello这是陈艳的个人网站</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <canvas id="dot-grid-canvas" aria-hidden="true"></canvas>
+    <canvas id="ghost-cursor-canvas" aria-hidden="true"></canvas>
+
+    <main class="page-shell">
+      <section class="hero-stage">
+        <div id="gsap-hero-title" class="gsap-hero-wrap">
+          <!-- Playful GSAP-style spinning green pinwheel (top-left) -->
+          <svg class="gsap-ornament gsap-pinwheel" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <linearGradient id="gsapGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#abff84" />
+                <stop offset="100%" stop-color="#0ae448" />
+              </linearGradient>
+            </defs>
+            <path
+              fill="url(#gsapGreen)"
+              d="M50 4 C60 28, 72 40, 96 50 C72 60, 60 72, 50 96 C40 72, 28 60, 4 50 C28 40, 40 28, 50 4 Z"
+            />
+            <circle cx="50" cy="50" r="10" fill="#06050c" />
+          </svg>
+
+          <!-- Playful GSAP-style blooming pink/coral flower (top-right) -->
+          <svg class="gsap-ornament gsap-flower" viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <linearGradient id="gsapPink" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fec5fb" />
+                <stop offset="55%" stop-color="#ff8709" />
+                <stop offset="100%" stop-color="#f7bdf8" />
+              </linearGradient>
+            </defs>
+            <g fill="url(#gsapPink)">
+              <ellipse cx="60" cy="24" rx="16" ry="22" />
+              <ellipse cx="60" cy="96" rx="16" ry="22" />
+              <ellipse cx="24" cy="60" rx="22" ry="16" />
+              <ellipse cx="96" cy="60" rx="22" ry="16" />
+              <ellipse cx="34" cy="34" rx="16" ry="21" transform="rotate(-45 34 34)" />
+              <ellipse cx="86" cy="86" rx="16" ry="21" transform="rotate(-45 86 86)" />
+              <ellipse cx="86" cy="34" rx="16" ry="21" transform="rotate(45 86 34)" />
+              <ellipse cx="34" cy="86" rx="16" ry="21" transform="rotate(45 34 86)" />
+            </g>
+            <circle cx="60" cy="60" r="15" fill="#fffce1" />
+          </svg>
+
+          <!-- Playful GSAP-style cyan diamond sparkle (bottom-left) -->
+          <svg class="gsap-ornament gsap-gem" viewBox="0 0 80 80" aria-hidden="true">
+            <defs>
+              <linearGradient id="gsapCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#a6f3fa" />
+                <stop offset="100%" stop-color="#00bae2" />
+              </linearGradient>
+            </defs>
+            <rect x="20" y="20" width="40" height="40" rx="12" fill="url(#gsapCyan)" transform="rotate(45 40 40)" />
+            <circle cx="40" cy="40" r="7" fill="#06050c" />
+          </svg>
+
+          <h1 class="gsap-title" aria-label="hello这是陈艳的个人网站">
+            <span class="gsap-line gsap-line-1">
+              <span class="gsap-char">h</span><span class="gsap-char">e</span><span class="gsap-char">l</span><span class="gsap-char">l</span><span class="gsap-char">o</span><span class="gsap-char">这</span><span class="gsap-char">是</span>
+            </span>
+            <span class="gsap-line gsap-line-2">
+              <span class="gsap-char">陈</span><span class="gsap-char">艳</span><span class="gsap-char">的</span><span class="gsap-char">个</span><span class="gsap-char">人</span><span class="gsap-char">网</span><span class="gsap-char">站</span>
+            </span>
+          </h1>
+
+          <!-- Animated DrawSVG-style kinetic underline swoosh -->
+          <svg class="gsap-ornament gsap-swoosh" viewBox="0 0 520 44" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="gsapSwooshGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#0ae448" />
+                <stop offset="48%" stop-color="#00bae2" />
+                <stop offset="100%" stop-color="#fec5fb" />
+              </linearGradient>
+            </defs>
+            <path
+              class="gsap-swoosh-path"
+              d="M14 28 C115 6, 225 42, 335 16 C405 2, 462 24, 506 14"
+              stroke="url(#gsapSwooshGrad)"
+              stroke-width="7"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+      </section>
+
+      <!-- BounceCards Photo Showcase (3 Fanned Decks) -->
+      <section id="works-section" class="bounce-gallery" aria-label="个人之前的一些工作成果内容展示">
+        <div class="fold-heading-wrap">
+          <h2 class="fold-text" data-text="个人之前的一些工作成果内容展示">个人之前的一些工作成果内容展示</h2>
+          <div class="fold-underline" aria-hidden="true"></div>
+        </div>
+
+        <div class="bounce-cards-row">
+          <div class="bounce-card" data-lightbox-src="./media/ai-auto-lab-prototype.jpg">
+            <img src="./media/ai-auto-lab-prototype.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="bounce-card" data-lightbox-src="./media/eln-ai-report-select.jpg">
+            <img src="./media/eln-ai-report-select.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="bounce-card" data-lightbox-src="./media/eln-ai-report-home.jpg">
+            <img src="./media/eln-ai-report-home.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="bounce-card" data-lightbox-src="./media/eln-ai-report-full.jpg">
+            <img src="./media/eln-ai-report-full.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="bounce-card" data-lightbox-src="./media/eln-ai-figma-prototype.jpg">
+            <img src="./media/eln-ai-figma-prototype.jpg" alt="" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="bounce-cards-row">
+          <div class="bounce-card" data-lightbox-src="./media/ai-translation-ui.jpg">
+            <img src="./media/ai-translation-ui.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="bounce-card" data-lightbox-src="./media/ai-translation-stitch-prototype.jpg">
+            <img src="./media/ai-translation-stitch-prototype.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="bounce-card" data-lightbox-src="./media/sample-bank-prototype.png">
+            <img src="./media/sample-bank-prototype.png" alt="" loading="lazy" />
+          </div>
+          <div class="bounce-card" data-lightbox-src="./media/inventory-table-ui.jpg">
+            <img src="./media/inventory-table-ui.jpg" alt="" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="bounce-cards-row">
+          <div class="bounce-card" data-lightbox-src="./media/inventory-prd-doc.jpg">
+            <img src="./media/inventory-prd-doc.jpg" alt="" loading="lazy" />
+          </div>
+          <div class="bounce-card" data-lightbox-src="./media/aipc-coze-workflow.png">
+            <img src="./media/aipc-coze-workflow.png" alt="" loading="lazy" />
+          </div>
+          <div class="bounce-card" data-lightbox-src="./media/aipc-agent-architecture.png">
+            <img src="./media/aipc-agent-architecture.png" alt="" loading="lazy" />
+          </div>
+          <div class="bounce-card" data-lightbox-src="./media/aipc-single-agent-debug.png">
+            <img src="./media/aipc-single-agent-debug.png" alt="" loading="lazy" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Separated Video Showcase Below Images -->
+      <section id="video-showcase" class="video-section" aria-label="个人设计开发的插件">
+        <div class="fold-heading-wrap">
+          <h2 class="fold-text" data-text="个人设计开发的插件">个人设计开发的插件</h2>
+          <div class="fold-underline" aria-hidden="true"></div>
+        </div>
+
+        <div class="video-card">
+          <video
+            id="demo-video"
+            src="./media/fun-translate-demo.mp4"
+            controls
+            playsinline
+            preload="auto"
+          ></video>
+          <audio
+            id="demo-audio-fallback"
+            src="./media/fun-translate-audio.mp3"
+            preload="auto"
+          ></audio>
+          <button id="video-sound-btn" class="video-sound-btn" type="button" aria-label="Toggle Sound">
+            <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+      <button id="lightbox-close" class="lb-btn lb-close" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <button id="lightbox-prev" class="lb-btn lb-prev" type="button" aria-label="Previous">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <button id="lightbox-next" class="lb-btn lb-next" type="button" aria-label="Next">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <script defer src="./dot-grid.js"></script>
+    <script defer src="./ghost-cursor.js"></script>
+    <script defer src="./gsap-title.js"></script>
+    <script defer src="./fold-text.js"></script>
+    <script defer src="./bounce-cards.js"></script>
+  </body>
+</html>
